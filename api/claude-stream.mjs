@@ -10,7 +10,7 @@
  *
  * משתנה סביבה נדרש: ANTHROPIC_API_KEY
  */
-const MODEL = "claude-sonnet-4-5";
+const MODEL = "claude-sonnet-5-5";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
