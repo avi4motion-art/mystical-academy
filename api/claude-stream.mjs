@@ -44,7 +44,9 @@ export default async function handler(req, res) {
         "x-api-key": apiKey,
         "anthropic-version": "2023-06-01",
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: cap, system, messages, stream: true }),
+      // Sonnet 5.5 חושב לפני שהוא עונה, ו-max_tokens כולל גם את החשיבה.
+      // מוסיפים מרווח לחשיבה ומורידים את עומקה, כדי שהתשובה לא תיחתך.
+      body: JSON.stringify({ model: MODEL, max_tokens: cap + 4000, output_config: { effort: "low" }, system, messages, stream: true }),
     });
   } catch (err) {
     console.error("Claude stream: upstream fetch failed", err);

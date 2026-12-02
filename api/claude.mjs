@@ -22,7 +22,10 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model: "claude-sonnet-5-5",
-        max_tokens,
+        // Sonnet 5.5 חושב לפני שהוא עונה, ו-max_tokens כולל גם את החשיבה.
+        // מוסיפים מרווח לחשיבה ומורידים את עומקה, כדי שהתשובה לא תיחתך.
+        max_tokens: Math.min((parseInt(max_tokens, 10) || 2000) + 4000, 12000),
+        output_config: { effort: "low" },
         system,
         messages,
       }),
